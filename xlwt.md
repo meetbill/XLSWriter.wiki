@@ -1,5 +1,7 @@
 ## xlwt实例
 
+通过以下例子可以将xlwt的功能添加到 `XLSWriter` 中，进行二次开发
+
 ```python
 import xlwt
 workbook = xlwt.Workbook(encoding = 'ascii')
