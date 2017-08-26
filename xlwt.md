@@ -1,5 +1,21 @@
 ## xlwt实例
 
+
+<!-- vim-markdown-toc GFM -->
+* [1 格式化单元格](#1-格式化单元格)
+* [2 字体属性](#2-字体属性)
+* [3 设置单元格宽度](#3-设置单元格宽度)
+* [4 插入数据到单元格](#4-插入数据到单元格)
+* [5 插入公式到单元格](#5-插入公式到单元格)
+* [6 插入超链接到单元格](#6-插入超链接到单元格)
+* [7 合并单元格](#7-合并单元格)
+* [8 设置单元格内容的对齐方式](#8-设置单元格内容的对齐方式)
+* [9 向单元格添加边框](#9-向单元格添加边框)
+* [10 设置单元格的背景颜色](#10-设置单元格的背景颜色)
+* [11 插入图片](#11-插入图片)
+
+<!-- vim-markdown-toc -->
+
 通过以下例子可以将xlwt的功能添加到 `XLSWriter` 中，进行二次开发
 
 ```python
@@ -10,7 +26,9 @@ worksheet.write(0, 0, label = 'Row 0, Column 0 Value')
 workbook.save('Excel_Workbook.xls')
 ```
 
-##### (1) Formatting the Contents of a Cell
+##### 1 格式化单元格
+
+Formatting the Contents of a Cell
 
 ```python
 import xlwt
@@ -28,7 +46,7 @@ worksheet.write(1, 0, label = 'Formatted value', style) # Apply the Style to the
 workbook.save('Excel_Workbook.xls')
 ```
 
-##### (2) Attributes of the Font Object
+##### 2 字体属性
 
 ```python
 font.bold = True # May be: True, False
@@ -46,7 +64,9 @@ font.outline = ?
 font.shadow = ?
 ```
 
-##### (3) Setting the Width of a Cell
+##### 3 设置单元格宽度
+
+Setting the Width of a Cell
 
 ```python
 import xltw
@@ -57,7 +77,9 @@ worksheet.col(0).width = 3333 # 3333 = 1" (one inch).
 workbook.save('Excel_Workbook.xls')
 ```
 
-##### (4) Entering a Date into a Cell
+##### 4 插入数据到单元格
+
+Entering a Date into a Cell
 
 ```python
 import xlwt
@@ -70,7 +92,9 @@ worksheet.write(0, 0, datetime.datetime.now(), style)
 workbook.save('Excel_Workbook.xls')
 ```
 
-##### (5) Adding a Formula to a Cell
+##### 5 插入公式到单元格
+
+Adding a Formula to a Cell
 
 ```python
 import xlwt
@@ -83,7 +107,9 @@ worksheet.write(1, 1, xlwt.Formula('SUM(A1,B1)')) # Should output "7" (A1[5] + A
 workbook.save('Excel_Workbook.xls')
 ```
 
-##### (6) Adding a Hyperlink to a Cell
+##### 6 插入超链接到单元格
+
+Adding a Hyperlink to a Cell
 
 ```python
 import xlwt
@@ -93,7 +119,9 @@ worksheet.write(0, 0, xlwt.Formula('HYPERLINK("http://www.google.com";"Google")'
 workbook.save('Excel_Workbook.xls')
 ```
 
-##### (7) Merging Columns and Rows
+##### 7 合并单元格
+
+Merging Columns and Rows
 
 ```python
 import xlwt
@@ -108,7 +136,9 @@ worksheet.write_merge(1, 2, 0, 3, 'Second Merge', style) # Merges row 1 through 
 workbook.save('Excel_Workbook.xls')
 ```
 
-##### (8) Setting the Alignment for the Contents of a Cell
+##### 8 设置单元格内容的对齐方式
+
+Setting the Alignment for the Contents of a Cell
 
 ```python
 import xlwt
@@ -123,7 +153,9 @@ worksheet.write(0, 0, 'Cell Contents', style)
 workbook.save('Excel_Workbook.xls')
 ```
 
-##### (9) Adding Borders to a Cell
+##### 9 向单元格添加边框
+
+Adding Borders to a Cell
 
 ```python
 import xlwt
@@ -144,7 +176,9 @@ worksheet.write(0, 0, 'Cell Contents', style)
 workbook.save('Excel_Workbook.xls')
 ```
 
-##### (10) Setting the Background Color of a Cell
+##### 10 设置单元格的背景颜色
+
+Setting the Background Color of a Cell
 
 ```python
 import xlwt
@@ -163,7 +197,7 @@ worksheet.write(0, 0, 'Cell Contents', style)
 workbook.save('Excel_Workbook.xls')
 ```
 
-##### (11) insert a image
+##### 11 插入图片
 
 ```python
 插入图像insert_bitmap()函数可以插入图像，
@@ -176,4 +210,3 @@ y1表示相对原来位置向右偏移的像素
 scale_x表示相对原图宽的比例
 scale_y表示相对原图高的比例
 ```
-
